@@ -29,6 +29,8 @@ Read the [exam instructions](docs/05.Working-with-Legacy-Code-Exam.docx).
   part of extracting the service layer.
 - The initial Entity Framework Core package versions are inconsistent between
   projects. Align compatible versions during the upgrade.
+- Make database operations asynchronous where appropriate and complete the
+  room-owner functionality for adding and removing members.
 
 After completing the required upgrade and project changes, verify from the
 solution directory:
