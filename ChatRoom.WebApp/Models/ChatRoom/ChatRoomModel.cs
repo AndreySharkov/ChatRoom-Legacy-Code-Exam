@@ -1,11 +1,6 @@
 ﻿namespace ChatRoom.WebApp.Models.ChatRoom
 {
-    public class ChatRoomModel
+    public class ChatRoomModel : global::ChatRoom.Services.Models.ChatRoom.ChatRoomModel
     {
-        public int Id { get; init; }
-
-        public string Name { get; init; }
-
-        public string Owner { get; init; }
     }
 }

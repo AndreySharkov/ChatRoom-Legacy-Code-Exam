@@ -28,6 +28,8 @@ namespace ChatRoom.Tests.Common
 
         public Data.ChatRoom UniChatRoom { get; private set; }
 
+        public Data.ChatRoom MariaChatRoom { get; private set; }
+
         public ApplicationDbContext CreateDbContext()
         {
             var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
@@ -100,6 +102,15 @@ namespace ChatRoom.Tests.Common
             };
             dbContext.Add(this.UniChatRoom);
 
+            // UserMaria owns a room with no members besides herself
+            this.MariaChatRoom = new Data.ChatRoom
+            {
+                Id = 3,
+                Name = "Maria's Study Group",
+                OwnerId = this.UserMaria.Id,
+            };
+            dbContext.Add(this.MariaChatRoom);
+
             dbContext.AddRange(new ChatRoomUser
             {
                 ChatRoomId = this.LondonChatRoom.Id,
@@ -119,6 +130,24 @@ namespace ChatRoom.Tests.Common
             {
                 ChatRoomId = this.UniChatRoom.Id,
                 ChatUserId = this.GuestUserTwo.Id,
+            },
+            new ChatRoomUser
+            {
+                ChatRoomId = this.MariaChatRoom.Id,
+                ChatUserId = this.UserMaria.Id,
+            });
+
+            dbContext.AddRange(new Message
+            {
+                Content = "Hello Guest Two",
+                OwnerId = this.GuestUser.Id,
+                ChatRoomId = this.LondonChatRoom.Id,
+            },
+            new Message
+            {
+                Content = "Hello Guest!",
+                OwnerId = this.GuestUserTwo.Id,
+                ChatRoomId = this.LondonChatRoom.Id,
             });
 
             dbContext.SaveChanges();

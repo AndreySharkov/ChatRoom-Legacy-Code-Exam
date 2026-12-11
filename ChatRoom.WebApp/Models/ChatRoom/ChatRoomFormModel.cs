@@ -1,16 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-using ChatRoom.Data;
-
-namespace ChatRoom.WebApp.Models.ChatRoom
+﻿namespace ChatRoom.WebApp.Models.ChatRoom
 {
-    using static DataConstants;
-
-    public class ChatRoomFormModel
+    public class ChatRoomFormModel : global::ChatRoom.Services.Models.ChatRoom.ChatRoomFormModel
     {
-        [Required]
-        [StringLength(MaxRoomName, MinimumLength = MinRoomName,
-            ErrorMessage = "Room name should be at least {2} characters long.")]
-        public string Name { get; set; }
     }
 }

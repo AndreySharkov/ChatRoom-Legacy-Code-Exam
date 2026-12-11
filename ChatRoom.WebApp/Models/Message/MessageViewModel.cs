@@ -1,9 +1,6 @@
 ﻿namespace ChatRoom.WebApp.Models.Message
 {
-    public class MessageViewModel
+    public class MessageViewModel : global::ChatRoom.Services.Models.Message.MessageViewModel
     {
-        public string Content { get; init; }
-
-        public string Owner { get; init; }
     }
 }

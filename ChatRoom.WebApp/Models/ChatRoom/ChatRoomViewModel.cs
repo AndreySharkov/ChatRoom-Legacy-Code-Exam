@@ -1,18 +1,6 @@
-﻿using System.Collections.Generic;
-using ChatRoom.WebApp.Models.Message;
-
-namespace ChatRoom.WebApp.Models.ChatRoom
+﻿namespace ChatRoom.WebApp.Models.ChatRoom
 {
-    public class ChatRoomViewModel
+    public class ChatRoomViewModel : global::ChatRoom.Services.Models.ChatRoom.ChatRoomViewModel<global::ChatRoom.WebApp.Models.Message.MessageViewModel>
     {
-        public int Id { get; init; }
-
-        public string CurrentUser { get; init; }
-
-        public string OwnerId { get; set; }
-
-        public IEnumerable<MessageViewModel> Messages { get; set; } = new List<MessageViewModel>();
-
-        public IEnumerable<string> Members { get; set; } = new List<string>();
     }
 }

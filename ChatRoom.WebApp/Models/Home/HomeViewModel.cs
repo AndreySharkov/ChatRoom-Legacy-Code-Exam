@@ -1,10 +1,6 @@
-﻿using System.Collections.Generic;
-using ChatRoom.WebApp.Models.ChatRoom;
-
-namespace ChatRoom.WebApp.Models.Home
+﻿namespace ChatRoom.WebApp.Models.Home
 {
-    public class HomeViewModel
+    public class HomeViewModel : global::ChatRoom.Services.Models.Home.HomeViewModel<global::ChatRoom.WebApp.Models.ChatRoom.ChatRoomModel>
     {
-        public List<ChatRoomModel> ChatRooms { get; init; }
     }
 }
